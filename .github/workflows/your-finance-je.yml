@@ -1,7 +1,12 @@
 name: YFJE your-finance-je
+
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
+  pull_request:
+    branches: [ '**' ]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,6 +22,7 @@ jobs:
       run:  make coverage
 
     - name: Coverage Reports
+      if: github.ref == 'refs/heads/main' && github.actor != 'dependabot[bot]'
       run: mvn omni-coveragereporter:report
       env:
          COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
